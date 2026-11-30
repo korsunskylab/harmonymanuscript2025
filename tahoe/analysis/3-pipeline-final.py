@@ -114,7 +114,7 @@ def hvg_genes_aggr(df_all):
     ## https://stats.stackexchange.com/questions/9510/probability-distribution-for-different-probabilities
     mu = np.sum(prob) # mu
     sigma = np.sum(prob*(1-prob)) ## Sigma squared
-    n = scipy.stats.norm.ppf(0.95, loc=mu, scale=sigma) 
+    n = scipy.stats.norm.ppf(0.95, loc=mu, scale=np.sqrt(sigma)) 
     hvg_names = list(features_hvg[features_hvg > n].index)
     # hvgs = list(map(lambda x : x.replace("b","").replace("'",""), hvg_names))
     return n, hvg_names
